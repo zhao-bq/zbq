@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据分析技术 - 课程学习</title>
+    <meta name="description" content="商业数据分析基础课程 - Python数据分析入门">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --secondary-color: #0f172a;
+            --accent-color: #06b6d4;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --code-bg: #f1f5f9;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .logo a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Course Header */
+        .course-header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-radius: var(--radius-lg);
+            border: 1px solid #a7f3d0;
+        }
+
+        .course-header .icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .course-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .course-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border-radius: 50%;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        /* Content Card */
+        .content-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .content-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .content-card p {
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .content-card ul, .content-card ol {
+            margin-left: 20px;
+            color: var(--text-secondary);
+        }
+
+        .content-card li {
+            margin-bottom: 8px;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: var(--code-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin: 16px 0;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+        }
+
+        .code-block pre {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        .code-block .comment {
+            color: #6b7280;
+        }
+
+        .code-block .keyword {
+            color: #7c3aed;
+            font-weight: 600;
+        }
+
+        .code-block .string {
+            color: #059669;
+        }
+
+        .code-block .function {
+            color: #2563eb;
+        }
+
+        /* Exercise Card */
+        .exercise-card {
+            background: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            margin-bottom: 24px;
+            border: 1px solid #fde047;
+            position: relative;
+        }
+
+        .exercise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+        }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .exercise-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: white;
+            border-radius: 50%;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .exercise-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .exercise-desc {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        .exercise-hint {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .exercise-hint strong {
+            color: #92400e;
+        }
+
+        /* Code Editor */
+        .code-editor {
+            background: #1e293b;
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .code-editor textarea {
+            width: 100%;
+            min-height: 120px;
+            background: transparent;
+            border: none;
+            color: #e2e8f0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+        }
+
+        .code-editor textarea::placeholder {
+            color: #64748b;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: var(--bg-color);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        /* Answer Section */
+        .answer-section {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #ecfdf5;
+            border-radius: var(--radius-sm);
+            border: 1px solid #a7f3d0;
+        }
+
+        .answer-section.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .answer-section h4 {
+            color: #065f46;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .answer-section .code-block {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+
+        .answer-section .explanation {
+            color: #065f46;
+            font-size: 0.9rem;
+            margin-top: 12px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: sticky;
+            top: 60px;
+            background: var(--card-bg);
+            padding: 16px 20px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            margin-bottom: 32px;
+            z-index: 50;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .progress-header span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary-color);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 32px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer p {
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px 16px;
+            }
+
+            .course-header {
+                padding: 28px 16px;
+            }
+
+            .course-header h1 {
+                font-size: 1.4rem;
+            }
+
+            .content-card, .exercise-card {
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* Tip Box */
+        .tip-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin: 16px 0;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .tip-box strong {
+            color: var(--primary-dark);
+        }
+
+        .tip-box p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo"><a href="index.html">← 我的学习空间</a></div>
+            <nav class="nav-links">
+                <a href="#basics">基础知识</a>
+                <a href="#exercises">练习题</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Course Header -->
+        <div class="course-header">
+            <div class="icon">📈</div>
+            <h1>数据分析技术</h1>
+            <p>Python商业数据分析入门课程 - 从零开始掌握数据分析核心技能</p>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-container">
+            <div class="progress-header">
+                <span>📚 学习进度</span>
+                <span id="progress-text">0 / 10 题</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Section 1: 数据分析概述 -->
+        <section class="section" id="basics">
+            <h2 class="section-title"><span class="num">1</span>数据分析概述</h2>
+            
+            <div class="content-card">
+                <h3>🎯 什么是商业数据分析？</h3>
+                <p>商业数据分析是指运用统计学、数据挖掘等方法，对企业经营数据进行分析，从中发现规律、预测趋势，为商业决策提供数据支持的过程。</p>
+                <p><strong>核心流程：</strong></p>
+                <ol>
+                    <li><strong>明确问题</strong> - 确定分析目标和业务问题</li>
+                    <li><strong>数据采集</strong> - 收集相关数据（数据库、Excel、API等）</li>
+                    <li><strong>数据清洗</strong> - 处理缺失值、异常值、重复数据</li>
+                    <li><strong>数据分析</strong> - 运用统计方法和工具进行分析</li>
+                    <li><strong>数据可视化</strong> - 将分析结果以图表形式呈现</li>
+                    <li><strong>结论输出</strong> - 形成分析报告，提供决策建议</li>
+                </ol>
+            </div>
+
+            <div class="content-card">
+                <h3>🛠️ Python数据分析工具库</h3>
+                <p>Python是数据分析领域最流行的编程语言，拥有丰富的第三方库：</p>
+                <ul>
+                    <li><strong>NumPy</strong> - 数值计算基础库，提供高效的多维数组操作</li>
+                    <li><strong>Pandas</strong> - 数据处理与分析的核心库，提供DataFrame数据结构</li>
+                    <li><strong>Matplotlib</strong> - 基础数据可视化库</li>
+                    <li><strong>Seaborn</strong> - 基于Matplotlib的高级可视化库</li>
+                </ul>
+                <div class="code-block">
+                    <pre><span class="comment"># 导入常用数据分析库</span>
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+<span class="keyword">import</span> seaborn <span class="keyword">as</span> sns</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Pandas基础 -->
+        <section class="section">
+            <h2 class="section-title"><span class="num">2</span>Pandas数据处理基础</h2>
+            
+            <div class="content-card">
+                <h3>📊 DataFrame - 数据分析的核心</h3>
+                <p>DataFrame是Pandas中最重要的数据结构，类似于Excel表格，由行和列组成。</p>
+                <div class="code-block">
+                    <pre><span class="comment"># 创建DataFrame</span>
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+<span class="comment"># 从字典创建</span>
+data = {
+    <span class="string">'姓名'</span>: [<span class="string">'张三'</span>, <span class="string">'李四'</span>, <span class="string">'王五'</span>],
+    <span class="string">'年龄'</span>: [25, 30, 28],
+    <span class="string">'销售额'</span>: [15000, 22000, 18000]
+}
+df = pd.DataFrame(data)
+<span class="function">print</span>(df)</pre>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>🔍 常用数据查看方法</h3>
+                <div class="code-block">
+                    <pre>df.head()      <span class="comment"># 查看前5行</span>
+df.tail()      <span class="comment"># 查看后5行</span>
+df.shape       <span class="comment"># 查看数据形状 (行数, 列数)</span>
+df.info()      <span class="comment"># 查看数据信息</span>
+df.describe()  <span class="comment"># 统计描述</span>
+df.columns     <span class="comment"># 查看列名</span></pre>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>✂️ 数据筛选与过滤</h3>
+                <div class="code-block">
+                    <pre><span class="comment"># 筛选单列</span>
+df[<span class="string">'姓名'</span>]
+
+<span class="comment"># 筛选多列</span>
+df[[<span class="string">'姓名'</span>, <span class="string">'销售额'</span>]]
+
+<span class="comment"># 条件筛选</span>
+df[df[<span class="string">'销售额'</span>] > 16000]  <span class="comment"># 销售额大于16000的记录</span>
+
+<span class="comment"># 多条件筛选</span>
+df[(df[<span class="string">'销售额'</span>] > 16000) & (df[<span class="string">'年龄'</span>] < 30)]</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: 数据清洗 -->
+        <section class="section">
+            <h2 class="section-title"><span class="num">3</span>数据清洗与预处理</h2>
+            
+            <div class="content-card">
+                <h3>🧹 处理缺失值</h3>
+                <p>真实数据往往存在缺失值，需要进行处理：</p>
+                <div class="code-block">
+                    <pre><span class="comment"># 查看缺失值</span>
+df.isnull().sum()
+
+<span class="comment"># 删除含有缺失值的行</span>
+df.dropna()
+
+<span class="comment"># 用均值填充缺失值</span>
+df[<span class="string">'销售额'</span>].fillna(df[<span class="string">'销售额'</span>].mean())
+
+<span class="comment"># 用特定值填充</span>
+df[<span class="string">'类别'</span>].fillna(<span class="string">'未知'</span>)</pre>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>🔄 数据类型转换</h3>
+                <div class="code-block">
+                    <pre><span class="comment"># 转换数据类型</span>
+df[<span class="string">'年龄'</span>] = df[<span class="string">'年龄'</span>].astype(<span class="string">'int'</span>)
+df[<span class="string">'日期'</span>] = pd.to_datetime(df[<span class="string">'日期'</span>])
+
+<span class="comment"># 删除重复值</span>
+df.drop_duplicates()
+
+<span class="comment"># 重命名列</span>
+df.rename(columns={<span class="string">'旧名'</span>: <span class="string">'新名'</span>})</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: 数据统计分析 -->
+        <section class="section">
+            <h2 class="section-title"><span class="num">4</span>数据统计分析</h2>
+            
+            <div class="content-card">
+                <h3>📐 基础统计量</h3>
+                <div class="code-block">
+                    <pre>df[<span class="string">'销售额'</span>].mean()    <span class="comment"># 平均值</span>
+df[<span class="string">'销售额'</span>].median()   <span class="comment"># 中位数</span>
+df[<span class="string">'销售额'</span>].sum()      <span class="comment"># 总和</span>
+df[<span class="string">'销售额'</span>].max()      <span class="comment"># 最大值</span>
+df[<span class="string">'销售额'</span>].min()      <span class="comment"># 最小值</span>
+df[<span class="string">'销售额'</span>].std()      <span class="comment"># 标准差</span></pre>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>📊 分组统计 - groupby</h3>
+                <p>按照某一列进行分组，然后对每组进行统计：</p>
+                <div class="code-block">
+                    <pre><span class="comment"># 按类别分组，计算每组销售额的平均值</span>
+df.groupby(<span class="string">'类别'</span>)[<span class="string">'销售额'</span>].mean()
+
+<span class="comment"># 多列分组</span>
+df.groupby([<span class="string">'类别'</span>, <span class="string">'地区'</span>])[<span class="string">'销售额'</span>].agg([<span class="string">'mean'</span>, <span class="string">'sum'</span>, <span class="string">'count'</span>])</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: 数据可视化 -->
+        <section class="section">
+            <h2 class="section-title"><span class="num">5</span>数据可视化入门</h2>
+            
+            <div class="content-card">
+                <h3>📈 常用图表类型</h3>
+                <div class="code-block">
+                    <pre><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># 柱状图</span>
+df[<span class="string">'销售额'</span>].plot(kind=<span class="string">'bar'</span>)
+plt.show()
+
+<span class="comment"># 折线图</span>
+df[<span class="string">'销售额'</span>].plot(kind=<span class="string">'line'</span>)
+plt.show()
+
+<span class="comment"># 饼图</span>
+df[<span class="string">'类别'</span>].value_counts().plot(kind=<span class="string">'pie'</span>)
+plt.show()</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercises Section -->
+        <section class="section" id="exercises">
+            <h2 class="section-title"><span class="num">6</span>编程练习题</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;">请根据题目要求编写Python代码，完成后点击查看参考答案。</p>
+
+            <!-- Exercise 1 -->
+            <div class="exercise-card" data-exercise="1">
+                <div class="exercise-header">
+                    <span class="exercise-num">1</span>
+                    <span class="exercise-title">创建销售数据DataFrame</span>
+                </div>
+                <p class="exercise-desc">
+                    创建一个包含以下销售数据的DataFrame：张三销售额15000元，李四销售额22000元，王五销售额18000元，赵六销售额25000元。然后筛选出销售额大于18000元的员工。
+                </p>
+                <div class="exercise-hint">
+                    <strong>💡 提示：</strong>使用pd.DataFrame()创建数据，然后用条件筛选df[df['列名'] > 值]
+                </div>
+                <div class="code-editor">
+                    <textarea placeholder="# 请在此编写你的代码...
+import pandas as pd
+
+# 创建DataFrame
+
+# 筛选销售额大于18000的员工
+"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="toggleAnswer(1)">👀 查看答案</button>
+                <div class="answer-section" id="answer-1">
+                    <h4>✅ 参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+<span class="comment"># 创建DataFrame</span>
+data = {
+    <span class="string">'姓名'</span>: [<span class="string">'张三'</span>, <span class="string">'李四'</span>, <span class="string">'王五'</span>, <span class="string">'赵六'</span>],
+    <span class="string">'销售额'</span>: [15000, 22000, 18000, 25000]
+}
+df = pd.DataFrame(data)
+
+<span class="comment"># 筛选销售额大于18000的员工</span>
+result = df[df[<span class="string">'销售额'</span>] > 18000]
+<span class="function">print</span>(result)</pre>
+                    </div>
+                    <p class="explanation">
+                        <strong>解析：</strong>首先用字典创建数据，然后用pd.DataFrame()转换为DataFrame。筛选时使用布尔索引 df['销售额'] > 18000，返回True的行会被保留。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Exercise 2 -->
+            <div class="exercise-card" data-exercise="2">
+                <div class="exercise-header">
+                    <span class="exercise-num">2</span>
+                    <span class="exercise-title">计算销售统计指标</span>
+                </div>
+                <p class="exercise-desc">
+                    给定销售数据 [12000, 15000, 18000, 22000, 25000, 28000, 30000]，计算平均销售额、最高销售额、最低销售额，并找出超过平均值的销售记录。
+                </p>
+                <div class="exercise-hint">
+                    <strong>💡 提示：</strong>使用NumPy数组进行计算，mean()求平均，max()求最大，min()求最小
+                </div>
+                <div class="code-editor">
+                    <textarea placeholder="# 请在此编写你的代码...
+import numpy as np
+
+sales = [12000, 15000, 18000, 22000, 25000, 28000, 30000]
+
+# 计算统计指标
+
+# 找出超过平均值的记录
+"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="toggleAnswer(2)">👀 查看答案</button>
+                <div class="answer-section" id="answer-2">
+                    <h4>✅ 参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+sales = np.array([12000, 15000, 18000, 22000, 25000, 28000, 30000])
+
+<span class="comment"># 计算统计指标</span>
+mean_sales = sales.mean()
+max_sales = sales.max()
+min_sales = sales.min()
+
+<span class="function">print</span>(<span class="string">f"平均销售额: {mean_sales}"</span>)
+<span class="function">print</span>(<span class="string">f"最高销售额: {max_sales}"</span>)
+<span class="function">print</span>(<span class="string">f"最低销售额: {min_sales}"</span>)
+
+<span class="comment"># 找出超过平均值的记录</span>
+above_average = sales[sales > mean_sales]
+<span class="function">print</span>(<span class="string">f"超过平均值的销售: {above_average}"</span>)</pre>
+                    </div>
+                    <p class="explanation">
+                        <strong>解析：</strong>将列表转换为NumPy数组后，可以直接调用.mean()、.max()、.min()方法。布尔索引 sales > mean_sales 会返回一个布尔数组，再用它筛选原数组。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Exercise 3 -->
+            <div class="exercise-card" data-exercise="3">
+                <div class="exercise-header">
+                    <span class="exercise-num">3</span>
+                    <span class="exercise-title">处理缺失值</span>
+                </div>
+                <p class="exercise-desc">
+                    给定一个包含缺失值的销售数据DataFrame，包含列：日期、销售额、地区。其中部分销售额为缺失值。请用该列的平均值填充缺失值，然后按地区分组计算平均销售额。
+                </p>
+                <div class="exercise-hint">
+                    <strong>💡 提示：</strong>fillna()填充缺失值，groupby()分组统计
+                </div>
+                <div class="code-editor">
+                    <textarea placeholder="# 请在此编写你的代码...
+import pandas as pd
+import numpy as np
+
+# 创建包含缺失值的数据
+data = {
+    '日期': ['2024-01', '2024-01', '2024-02', '2024-02', '2024-03'],
+    '销售额': [15000, np.nan, 22000, np.nan, 18000],
+    '地区': ['华南', '华南', '华北', '华北', '华南']
+}
+df = pd.DataFrame(data)
+
+# 填充缺失值
+
+# 按地区分组计算平均销售额
+"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="toggleAnswer(3)">👀 查看答案</button>
+                <div class="answer-section" id="answer-3">
+                    <h4>✅ 参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+data = {
+    <span class="string">'日期'</span>: [<span class="string">'2024-01'</span>, <span class="string">'2024-01'</span>, <span class="string">'2024-02'</span>, <span class="string">'2024-02'</span>, <span class="string">'2024-03'</span>],
+    <span class="string">'销售额'</span>: [15000, np.nan, 22000, np.nan, 18000],
+    <span class="string">'地区'</span>: [<span class="string">'华南'</span>, <span class="string">'华南'</span>, <span class="string">'华北'</span>, <span class="string">'华北'</span>, <span class="string">'华南'</span>]
+}
+df = pd.DataFrame(data)
+
+<span class="comment"># 用平均值填充缺失值</span>
+df[<span class="string">'销售额'</span>] = df[<span class="string">'销售额'</span>].fillna(df[<span class="string">'销售额'</span>].mean())
+
+<span class="comment"># 按地区分组计算平均销售额</span>
+region_avg = df.groupby(<span class="string">'地区'</span>)[<span class="string">'销售额'</span>].mean()
+<span class="function">print</span>(region_avg)</pre>
+                    </div>
+                    <p class="explanation">
+                        <strong>解析：</strong>fillna()方法可以填充缺失值，传入该列的均值即可。groupby('地区')按地区分组后，用.mean()计算每组的平均值。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Exercise 4 -->
+            <div class="exercise-card" data-exercise="4">
+                <div class="exercise-header">
+                    <span class="exercise-num">4</span>
+                    <span class="exercise-title">数据排序与排名</span>
+                </div>
+                <p class="exercise-desc">
+                    有一个包含产品名称、销售额、利润的数据集。请按销售额降序排列，并为每个产品添加利润排名列（利润最高的排名为1）。
+                </p>
+                <div class="exercise-hint">
+                    <strong>💡 提示：</strong>sort_values()排序，rank()排名
+                </div>
+                <div class="code-editor">
+                    <textarea placeholder="# 请在此编写你的代码...
+import pandas as pd
+
+data = {
+    '产品': ['产品A', '产品B', '产品C', '产品D', '产品E'],
+    '销售额': [50000, 35000, 42000, 28000, 55000],
+    '利润': [12000, 8000, 15000, 5000, 18000]
+}
+df = pd.DataFrame(data)
+
+# 按销售额降序排列
+
+# 添加利润排名
+"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="toggleAnswer(4)">👀 查看答案</button>
+                <div class="answer-section" id="answer-4">
+                    <h4>✅ 参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+data = {
+    <span class="string">'产品'</span>: [<span class="string">'产品A'</span>, <span class="string">'产品B'</span>, <span class="string">'产品C'</span>, <span class="string">'产品D'</span>, <span class="string">'产品E'</span>],
+    <span class="string">'销售额'</span>: [50000, 35000, 42000, 28000, 55000],
+    <span class="string">'利润'</span>: [12000, 8000, 15000, 5000, 18000]
+}
+df = pd.DataFrame(data)
+
+<span class="comment"># 按销售额降序排列</span>
+df_sorted = df.sort_values(<span class="string">'销售额'</span>, ascending=<span class="keyword">False</span>)
+
+<span class="comment"># 添加利润排名（降序，利润最高的排名为1）</span>
+df_sorted[<span class="string">'利润排名'</span>] = df_sorted[<span class="string">'利润'</span>].rank(ascending=<span class="keyword">False</span>)
+
+<span class="function">print</span>(df_sorted)</pre>
+                    </div>
+                    <p class="explanation">
+                        <strong>解析：</strong>sort_values()默认升序，设置ascending=False实现降序。rank()默认升序排名，ascending=False让最大值排名为1。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Exercise 5 -->
+            <div class="exercise-card" data-exercise="5">
+                <div class="exercise-header">
+                    <span class="exercise-num">5</span>
+                    <span class="exercise-title">多条件筛选与统计</span>
+                </div>
+                <p class="exercise-desc">
+                    给定员工数据，包含姓名、部门、工龄、月薪。请筛选出：工龄大于2年且月薪低于8000的员工，计算这部分员工的平均月薪和人数。
+                </p>
+                <div class="exercise-hint">
+                    <strong>💡 提示：</strong>多条件用 & 连接，每个条件用括号括起来
+                </div>
+                <div class="code-editor">
+                    <textarea placeholder="# 请在此编写你的代码...
+import pandas as pd
+
+data = {
+    '姓名': ['张三', '李四', '王五', '赵六', '孙七', '周八'],
+    '部门': ['销售', '技术', '销售', '技术', '销售', '技术'],
+    '工龄': [1, 3, 5, 2, 4, 6],
+    '月薪': [6000, 9000, 7500, 8500, 7000, 12000]
+}
+df = pd.DataFrame(data)
+
+# 筛选工龄>2且月薪<8000的员工
+
+# 计算平均月薪和人数
+"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="toggleAnswer(5)">👀 查看答案</button>
+                <div class="answer-section" id="answer-5">
+                    <h4>✅ 参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+data = {
+    <span class="string">'姓名'</span>: [<span class="string">'张三'</span>, <span class="string">'李四'</span>, <span class="string">'王五'</span>, <span class="string">'赵六'</span>, <span class="string">'孙七'</span>, <span class="string">'周八'</span>],
+    <span class="string">'部门'</span>: [<span class="string">'销售'</span>, <span class="string">'技术'</span>, <span class="string">'销售'</span>, <span class="string">'技术'</span>, <span class="string">'销售'</span>, <span class="string">'技术'</span>],
+    <span class="string">'工龄'</span>: [1, 3, 5, 2, 4, 6],
+    <span class="string">'月薪'</span>: [6000, 9000, 7500, 8500, 7000, 12000]
+}
+df = pd.DataFrame(data)
+
+<span class="comment"># 筛选工龄>2且月薪<8000的员工</span>
+filtered = df[(df[<span class="string">'工龄'</span>] > 2) & (df[<span class="string">'月薪'</span>] < 8000)]
+
+<span class="comment"># 计算平均月薪和人数</span>
+avg_salary = filtered[<span class="string">'月薪'</span>].mean()
+count = <span class="function">len</span>(filtered)
+
+<span class="function">print</span>(<span class="string">f"符合条件的员工人数: {count}"</span>)
+<span class="function">print</span>(<span class="string">f"平均月薪: {avg_salary:.2f}"</span>)
+<span class="function">print</span>(filtered)</pre>
+                    </div>
+                    <p class="explanation">
+                        <strong>解析：</strong>多条件筛选时，每个条件要用括号括起来，条件之间用 &（与）或 |（或）连接。len()可以获取DataFrame的行数。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Exercise 6 -->
+            <div class="exercise-card" data-exercise="6">
+                <div class="exercise-header">
+                    <span class="exercise-num">6</span>
+                    <span class="exercise-title">分组聚合分析</span>
+                </div>
+                <p class="exercise-desc">
+                    有一份销售数据，包含月份、产品类别、销售额。请按产品类别分组，计算每个类别的总销售额、平均销售额、销售次数，并找出销售额最高的类别。
+                </p>
+                <div class="exercise-hint">
+                    <strong>💡 提示：</strong>agg()可以进行多聚合操作，idxmax()找最大值索引
+                </div>
+                <div class="code-editor">
+                    <textarea placeholder="# 请在此编写你的代码...
+import pandas as pd
+
+data = {
+    '月份': ['1月', '1月', '2月', '2月', '3月', '3月'],
+    '产品类别': ['电子产品', '服装', '电子产品', '服装', '电子产品', '服装'],
+    '销售额': [50000, 30000, 55000, 28000, 60000, 35000]
+}
+df = pd.DataFrame(data)
+
+# 按类别分组聚合
+
+# 找出销售额最高的类别
+"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="toggleAnswer(6)">👀 查看答案</button>
+                <div class="answer-section" id="answer-6">
+                    <h4>✅ 参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+data = {
+    <span class="string">'月份'</span>: [<span class="string">'1月'</span>, <span class="string">'1月'</span>, <span class="string">'2月'</span>, <span class="string">'2月'</span>, <span class="string">'3月'</span>, <span class="string">'3月'</span>],
+    <span class="string">'产品类别'</span>: [<span class="string">'电子产品'</span>, <span class="string">'服装'</span>, <span class="string">'电子产品'</span>, <span class="string">'服装'</span>, <span class="string">'电子产品'</span>, <span class="string">'服装'</span>],
+    <span class="string">'销售额'</span>: [50000, 30000, 55000, 28000, 60000, 35000]
+}
+df = pd.DataFrame(data)
+
+<span class="comment"># 按类别分组聚合</span>
+category_stats = df.groupby(<span class="string">'产品类别'</span>)[<span class="string">'销售额'</span>].agg([<span class="string">'sum'</span>, <span class="string">'mean'</span>, <span class="string">'count'</span>])
+category_stats.columns = [<span class="string">'总销售额'</span>, <span class="string">'平均销售额'</span>, <span class="string">'销售次数'</span>]
+<span class="function">print</span>(category_stats)
+
+<span class="comment"># 找出总销售额最高的类别</span>
+top_category = category_stats[<span class="string">'总销售额'</span>].idxmax()
+<span class="function">print</span>(<span class="string">f"销售额最高的类别: {top_category}"</span>)</pre>
+                    </div>
+                    <p class="explanation">
+                        <strong>解析：</strong>agg()可以同时计算多个统计量，传入列表['sum', 'mean', 'count']。idxmax()返回最大值对应的索引，即销售额最高的类别名称。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Exercise 7 -->
+            <div class="exercise-card" data-exercise="7">
+                <div class="exercise-header">
+                    <span class="exercise-num">7</span>
+                    <span class="exercise-title">数据合并与关联</span>
+                </div>
+                <p class="exercise-desc">
+                    有两张表：员工表（员工ID、姓名、部门ID）和部门表（部门ID、部门名称、部门预算）。请将两张表合并，显示每个员工的姓名、部门名称和部门预算。
+                </p>
+                <div class="exercise-hint">
+                    <strong>💡 提示：</strong>merge()合并数据，on指定关联键
+                </div>
+                <div class="code-editor">
+                    <textarea placeholder="# 请在此编写你的代码...
+import pandas as pd
+
+# 员工表
+employees = {
+    '员工ID': [1, 2, 3, 4],
+    '姓名': ['张三', '李四', '王五', '赵六'],
+    '部门ID': ['D01', 'D02', 'D01', 'D03']
+}
+df_emp = pd.DataFrame(employees)
+
+# 部门表
+departments = {
+    '部门ID': ['D01', 'D02', 'D03'],
+    '部门名称': ['销售部', '技术部', '财务部'],
+    '部门预算': [500000, 800000, 300000]
+}
+df_dept = pd.DataFrame(departments)
+
+# 合并两张表
+"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="toggleAnswer(7)">👀 查看答案</button>
+                <div class="answer-section" id="answer-7">
+                    <h4>✅ 参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+employees = {
+    <span class="string">'员工ID'</span>: [1, 2, 3, 4],
+    <span class="string">'姓名'</span>: [<span class="string">'张三'</span>, <span class="string">'李四'</span>, <span class="string">'王五'</span>, <span class="string">'赵六'</span>],
+    <span class="string">'部门ID'</span>: [<span class="string">'D01'</span>, <span class="string">'D02'</span>, <span class="string">'D01'</span>, <span class="string">'D03'</span>]
+}
+df_emp = pd.DataFrame(employees)
+
+departments = {
+    <span class="string">'部门ID'</span>: [<span class="string">'D01'</span>, <span class="string">'D02'</span>, <span class="string">'D03'</span>],
+    <span class="string">'部门名称'</span>: [<span class="string">'销售部'</span>, <span class="string">'技术部'</span>, <span class="string">'财务部'</span>],
+    <span class="string">'部门预算'</span>: [500000, 800000, 300000]
+}
+df_dept = pd.DataFrame(departments)
+
+<span class="comment"># 合并两张表</span>
+merged = pd.merge(df_emp, df_dept, on=<span class="string">'部门ID'</span>)
+
+<span class="comment"># 选择需要的列</span>
+result = merged[[<span class="string">'姓名'</span>, <span class="string">'部门名称'</span>, <span class="string">'部门预算'</span>]]
+<span class="function">print</span>(result)</pre>
+                    </div>
+                    <p class="explanation">
+                        <strong>解析：</strong>merge()类似SQL的JOIN操作，on参数指定关联键。合并后选择需要的列即可。默认是内连接（inner join），只保留匹配的记录。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Exercise 8 -->
+            <div class="exercise-card" data-exercise="8">
+                <div class="exercise-header">
+                    <span class="exercise-num">8</span>
+                    <span class="exercise-title">时间序列分析</span>
+                </div>
+                <p class="exercise-desc">
+                    有一份按月统计的销售额数据。请计算每个月的环比增长率和同比增长率（假设数据为2023年和2024年各12个月），并找出增长率最高的月份。
+                </p>
+                <div class="exercise-hint">
+                    <strong>💡 提示：</strong>shift()获取前一行数据，pct_change()计算百分比变化
+                </div>
+                <div class="code-editor">
+                    <textarea placeholder="# 请在此编写你的代码...
+import pandas as pd
+
+# 2024年月度销售数据
+data = {
+    '月份': pd.date_range('2024-01', periods=12, freq='M'),
+    '销售额': [100, 120, 110, 130, 140, 135, 150, 160, 155, 170, 180, 190]
+}
+df = pd.DataFrame(data)
+
+# 计算环比增长率
+
+# 找出增长率最高的月份
+"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="toggleAnswer(8)">👀 查看答案</button>
+                <div class="answer-section" id="answer-8">
+                    <h4>✅ 参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+data = {
+    <span class="string">'月份'</span>: pd.date_range(<span class="string">'2024-01'</span>, periods=12, freq=<span class="string">'M'</span>),
+    <span class="string">'销售额'</span>: [100, 120, 110, 130, 140, 135, 150, 160, 155, 170, 180, 190]
+}
+df = pd.DataFrame(data)
+
+<span class="comment"># 计算环比增长率</span>
+df[<span class="string">'环比增长率'</span>] = df[<span class="string">'销售额'</span>].pct_change() * 100
+
+<span class="comment"># 找出增长率最高的月份</span>
+max_growth_idx = df[<span class="string">'环比增长率'</span>].idxmax()
+max_growth_month = df.loc[max_growth_idx, <span class="string">'月份'</span>]
+max_growth_rate = df.loc[max_growth_idx, <span class="string">'环比增长率'</span>]
+
+<span class="function">print</span>(df)
+<span class="function">print</span>(<span class="string">f"增长率最高的月份: {max_growth_month.strftime('%Y-%m')}"</span>)
+<span class="function">print</span>(<span class="string">f"增长率: {max_growth_rate:.2f}%"</span>)</pre>
+                    </div>
+                    <p class="explanation">
+                        <strong>解析：</strong>pct_change()计算当前行与前一行的百分比变化，即环比增长率。idxmax()找到最大值的索引，再用loc定位具体月份。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Exercise 9 -->
+            <div class="exercise-card" data-exercise="9">
+                <div class="exercise-header">
+                    <span class="exercise-num">9</span>
+                    <span class="exercise-title">数据透视表</span>
+                </div>
+                <p class="exercise-desc">
+                    有一份销售数据，包含销售员、产品类别、季度、销售额。请创建数据透视表，显示每个销售员在每个季度的销售额，并计算每个销售员的总销售额。
+                </p>
+                <div class="exercise-hint">
+                    <strong>💡 提示：</strong>pivot_table()创建透视表，margins=True添加汇总
+                </div>
+                <div class="code-editor">
+                    <textarea placeholder="# 请在此编写你的代码...
+import pandas as pd
+
+data = {
+    '销售员': ['张三', '张三', '李四', '李四', '王五', '王五'],
+    '产品类别': ['电子', '服装', '电子', '服装', '电子', '服装'],
+    '季度': ['Q1', 'Q2', 'Q1', 'Q2', 'Q1', 'Q2'],
+    '销售额': [50000, 30000, 45000, 35000, 60000, 25000]
+}
+df = pd.DataFrame(data)
+
+# 创建数据透视表
+
+# 计算每个销售员的总销售额
+"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="toggleAnswer(9)">👀 查看答案</button>
+                <div class="answer-section" id="answer-9">
+                    <h4>✅ 参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+data = {
+    <span class="string">'销售员'</span>: [<span class="string">'张三'</span>, <span class="string">'张三'</span>, <span class="string">'李四'</span>, <span class="string">'李四'</span>, <span class="string">'王五'</span>, <span class="string">'王五'</span>],
+    <span class="string">'产品类别'</span>: [<span class="string">'电子'</span>, <span class="string">'服装'</span>, <span class="string">'电子'</span>, <span class="string">'服装'</span>, <span class="string">'电子'</span>, <span class="string">'服装'</span>],
+    <span class="string">'季度'</span>: [<span class="string">'Q1'</span>, <span class="string">'Q2'</span>, <span class="string">'Q1'</span>, <span class="string">'Q2'</span>, <span class="string">'Q1'</span>, <span class="string">'Q2'</span>],
+    <span class="string">'销售额'</span>: [50000, 30000, 45000, 35000, 60000, 25000]
+}
+df = pd.DataFrame(data)
+
+<span class="comment"># 创建数据透视表</span>
+pivot = df.pivot_table(
+    values=<span class="string">'销售额'</span>,
+    index=<span class="string">'销售员'</span>,
+    columns=<span class="string">'季度'</span>,
+    aggfunc=<span class="string">'sum'</span>,
+    margins=<span class="keyword">True</span>,
+    margins_name=<span class="string">'总计'</span>
+)
+<span class="function">print</span>(pivot)</pre>
+                    </div>
+                    <p class="explanation">
+                        <strong>解析：</strong>pivot_table()参数：values是要聚合的数据，index是行标签，columns是列标签，aggfunc是聚合函数。margins=True会在行列末尾添加汇总。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Exercise 10 -->
+            <div class="exercise-card" data-exercise="10">
+                <div class="exercise-header">
+                    <span class="exercise-num">10</span>
+                    <span class="exercise-title">综合实战：销售数据分析</span>
+                </div>
+                <p class="exercise-desc">
+                    给定一份完整的销售数据（包含日期、产品、地区、销售额、成本），请完成以下分析：
+                    1. 计算每个产品的利润（销售额-成本）和利润率（利润/销售额）
+                    2. 找出利润率最高的产品
+                    3. 按地区统计总销售额和平均利润率
+                    4. 筛选出利润率高于20%且销售额超过50000的记录
+                </p>
+                <div class="exercise-hint">
+                    <strong>💡 提示：</strong>先计算利润相关列，再进行分组和筛选
+                </div>
+                <div class="code-editor">
+                    <textarea placeholder="# 请在此编写你的代码...
+import pandas as pd
+
+data = {
+    '日期': ['2024-01-15', '2024-02-20', '2024-03-10', '2024-01-25', '2024-02-15'],
+    '产品': ['产品A', '产品B', '产品A', '产品C', '产品B'],
+    '地区': ['华南', '华北', '华南', '华东', '华北'],
+    '销售额': [60000, 80000, 55000, 45000, 70000],
+    '成本': [40000, 50000, 35000, 38000, 45000]
+}
+df = pd.DataFrame(data)
+
+# 1. 计算利润和利润率
+
+# 2. 找出利润率最高的产品
+
+# 3. 按地区统计
+
+# 4. 筛选高利润高销售额记录
+"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="toggleAnswer(10)">👀 查看答案</button>
+                <div class="answer-section" id="answer-10">
+                    <h4>✅ 参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+data = {
+    <span class="string">'日期'</span>: [<span class="string">'2024-01-15'</span>, <span class="string">'2024-02-20'</span>, <span class="string">'2024-03-10'</span>, <span class="string">'2024-01-25'</span>, <span class="string">'2024-02-15'</span>],
+    <span class="string">'产品'</span>: [<span class="string">'产品A'</span>, <span class="string">'产品B'</span>, <span class="string">'产品A'</span>, <span class="string">'产品C'</span>, <span class="string">'产品B'</span>],
+    <span class="string">'地区'</span>: [<span class="string">'华南'</span>, <span class="string">'华北'</span>, <span class="string">'华南'</span>, <span class="string">'华东'</span>, <span class="string">'华北'</span>],
+    <span class="string">'销售额'</span>: [60000, 80000, 55000, 45000, 70000],
+    <span class="string">'成本'</span>: [40000, 50000, 35000, 38000, 45000]
+}
+df = pd.DataFrame(data)
+
+<span class="comment"># 1. 计算利润和利润率</span>
+df[<span class="string">'利润'</span>] = df[<span class="string">'销售额'</span>] - df[<span class="string">'成本'</span>]
+df[<span class="string">'利润率'</span>] = (df[<span class="string">'利润'</span>] / df[<span class="string">'销售额'</span>]) * 100
+
+<span class="comment"># 2. 找出利润率最高的产品</span>
+product_profit = df.groupby(<span class="string">'产品'</span>)[<span class="string">'利润率'</span>].mean()
+top_product = product_profit.idxmax()
+<span class="function">print</span>(<span class="string">f"利润率最高的产品: {top_product}"</span>)
+
+<span class="comment"># 3. 按地区统计</span>
+region_stats = df.groupby(<span class="string">'地区'</span>).agg({
+    <span class="string">'销售额'</span>: <span class="string">'sum'</span>,
+    <span class="string">'利润率'</span>: <span class="string">'mean'</span>
+})
+<span class="function">print</span>(region_stats)
+
+<span class="comment"># 4. 筛选高利润高销售额记录</span>
+high_performers = df[(df[<span class="string">'利润率'</span>] > 20) & (df[<span class="string">'销售额'</span>] > 50000)]
+<span class="function">print</span>(high_performers)</pre>
+                    </div>
+                    <p class="explanation">
+                        <strong>解析：</strong>这是一道综合题，涉及列计算、分组聚合、条件筛选。关键是先计算利润相关列，然后逐步进行分析。agg()可以同时对多列进行不同的聚合操作。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Completion Message -->
+        <div class="content-card" style="text-align: center; background: linear-gradient(135deg, #ecfdf5, #d1fae5); border-color: #a7f3d0;">
+            <h3>🎉 恭喜完成所有练习！</h3>
+            <p>你已经掌握了Python数据分析的基础技能。继续加油，探索更多数据分析的奥秘！</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2024 数据分析技术课程 | 广东科学职业技术学院 · 商学院</p>
+    </footer>
+
+    <script>
+        // Toggle answer visibility
+        function toggleAnswer(id) {
+            const answerSection = document.getElementById(`answer-${id}`);
+            answerSection.classList.toggle('show');
+            
+            const btn = event.target;
+            if (answerSection.classList.contains('show')) {
+                btn.textContent = '👆 隐藏答案';
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-secondary');
+                updateProgress();
+            } else {
+                btn.textContent = '👀 查看答案';
+                btn.classList.remove('btn-secondary');
+                btn.classList.add('btn-primary');
+            }
+        }
+
+        // Update progress
+        function updateProgress() {
+            const shownAnswers = document.querySelectorAll('.answer-section.show').length;
+            const totalExercises = 10;
+            const percentage = (shownAnswers / totalExercises) * 100;
+            
+            document.getElementById('progress-fill').style.width = percentage + '%';
+            document.getElementById('progress-text').textContent = `${shownAnswers} / ${totalExercises} 题`;
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.content-card, .exercise-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

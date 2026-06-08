@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人主页 | 商务数据分析与应用</title>
+    <meta name="description" content="广东科学职业技术学院商学院商务数据分析与应用专业学生个人主页">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --secondary-color: #0f172a;
+            --accent-color: #06b6d4;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #1e3a5f 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-color) 100%);
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 8px;
+        }
+
+        .hero .school-info {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .hero .school-info span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero .school-info .divider {
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-top: 16px;
+        }
+
+        /* Course Cards Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        /* Course Card */
+        .course-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .course-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .course-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 16px;
+        }
+
+        .course-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .course-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .course-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 4px 12px;
+            background: var(--bg-color);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .course-status {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .status-ongoing {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .status-planned {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        /* Course Icon Colors */
+        .icon-python { background: linear-gradient(135deg, #3776ab 0%, #ffd43b 100%); }
+        .icon-analysis { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+        .icon-scrape { background: linear-gradient(135deg, #dc2626 0%, #f97316 100%); }
+        .icon-supply { background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%); }
+        .icon-database { background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%); }
+        .icon-more { background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%); }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary-color);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer p {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .footer .copyright {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .main-content {
+                padding: 40px 16px;
+            }
+
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .course-card {
+                padding: 20px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .course-card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .course-card:nth-child(1) { animation-delay: 0.1s; }
+        .course-card:nth-child(2) { animation-delay: 0.2s; }
+        .course-card:nth-child(3) { animation-delay: 0.3s; }
+        .course-card:nth-child(4) { animation-delay: 0.4s; }
+        .course-card:nth-child(5) { animation-delay: 0.5s; }
+        .course-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">我的学习空间</div>
+            <nav class="nav-links">
+                <a href="#courses">课程</a>
+                <a href="#about">关于</a>
+                <a href="#contact">联系</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="avatar">📊</div>
+            <h1>欢迎来到我的主页</h1>
+            <p class="subtitle">商务数据分析与应用专业</p>
+            <div class="school-info">
+                <span>🏫 广东科学职业技术学院</span>
+                <span class="divider"></span>
+                <span>📚 商学院</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Courses Section -->
+        <section id="courses">
+            <div class="section-title">
+                <h2>我的课程</h2>
+                <p>探索数据分析的奥秘，记录学习成长的足迹</p>
+            </div>
+
+            <div class="courses-grid">
+                <!-- Python基础 -->
+                <article class="course-card">
+                    <span class="course-status status-ongoing">学习中</span>
+                    <div class="course-icon icon-python">🐍</div>
+                    <h3>Python基础</h3>
+                    <p>学习Python编程语言的基础语法、数据类型、控制流程、函数定义等核心概念，为数据分析打下坚实的编程基础。</p>
+                    <div class="course-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">编程基础</span>
+                        <span class="tag">语法</span>
+                    </div>
+                </article>
+
+                <!-- 数据分析技术 -->
+                <a href="course-data-analysis.html" style="text-decoration: none; color: inherit;">
+                    <article class="course-card">
+                        <span class="course-status status-ongoing">学习中</span>
+                        <div class="course-icon icon-analysis">📈</div>
+                        <h3>数据分析技术</h3>
+                        <p>掌握数据分析的核心方法与技术，包括数据清洗、数据可视化、统计分析等，运用Pandas、NumPy等工具进行数据处理。</p>
+                        <div class="course-tags">
+                            <span class="tag">Pandas</span>
+                            <span class="tag">NumPy</span>
+                            <span class="tag">可视化</span>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- 数据采集与处理 -->
+                <article class="course-card">
+                    <span class="course-status status-planned">待更新</span>
+                    <div class="course-icon icon-scrape">🌐</div>
+                    <h3>数据采集与处理</h3>
+                    <p>学习网络爬虫技术、API数据获取、数据清洗与预处理方法，掌握从多种数据源获取和处理数据的技能。</p>
+                    <div class="course-tags">
+                        <span class="tag">爬虫</span>
+                        <span class="tag">API</span>
+                        <span class="tag">数据清洗</span>
+                    </div>
+                </article>
+
+                <!-- 供应链数据分析 -->
+                <article class="course-card">
+                    <span class="course-status status-planned">待更新</span>
+                    <div class="course-icon icon-supply">🔗</div>
+                    <h3>供应链数据分析</h3>
+                    <p>深入了解供应链管理中的数据分析应用，包括需求预测、库存优化、物流分析等实际业务场景的数据分析方法。</p>
+                    <div class="course-tags">
+                        <span class="tag">供应链</span>
+                        <span class="tag">预测分析</span>
+                        <span class="tag">优化</span>
+                    </div>
+                </article>
+
+                <!-- 数据库原理与应用 -->
+                <article class="course-card">
+                    <span class="course-status status-planned">待更新</span>
+                    <div class="course-icon icon-database">🗄️</div>
+                    <h3>数据库原理与应用</h3>
+                    <p>学习数据库的基本原理、SQL语言、数据库设计与优化，掌握MySQL等关系型数据库的使用和管理技能。</p>
+                    <div class="course-tags">
+                        <span class="tag">SQL</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">数据库设计</span>
+                    </div>
+                </article>
+
+                <!-- 更多课程占位 -->
+                <article class="course-card">
+                    <span class="course-status status-planned">待添加</span>
+                    <div class="course-icon icon-more">➕</div>
+                    <h3>更多课程</h3>
+                    <p>持续学习中，更多精彩课程内容即将上线，敬请期待！</p>
+                    <div class="course-tags">
+                        <span class="tag">敬请期待</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <p>📧 联系方式：your-email@example.com</p>
+        <p>📍 广东科学职业技术学院 · 商学院</p>
+        <p class="copyright">© 2024 个人主页 | 商务数据分析与应用专业</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation for course cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.course-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
